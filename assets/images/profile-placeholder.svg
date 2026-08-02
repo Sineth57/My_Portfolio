@@ -1,0 +1,15 @@
+<svg width="500" height="500" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0B0B"/>
+      <stop offset="100%" stop-color="#111116"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="250" cy="250" r="250" fill="url(#bg)"/>
+  <circle cx="250" cy="250" r="235" fill="none" stroke="url(#ring)" stroke-width="2" opacity="0.5"/>
+  <text x="250" y="278" font-family="Poppins, sans-serif" font-size="150" font-weight="600" fill="url(#ring)" text-anchor="middle">SS</text>
+</svg>
