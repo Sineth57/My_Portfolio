@@ -6,14 +6,132 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* =========================================================
+   Theme Toggle (Dark / Light)
+   Note: state is session-only (no persistence) — resets to
+   dark on reload. Trivial to persist with localStorage once
+   this is hosted on your own domain, if you want that later.
+========================================================= */
+(function initThemeToggle() {
+  const toggle = document.getElementById('themeToggle');
+  if (!toggle) return;
+  const html = document.documentElement;
+
+  function setTheme(mode) {
+    if (mode === 'light') {
+      html.setAttribute('data-theme', 'light');
+      toggle.setAttribute('aria-pressed', 'true');
+      toggle.setAttribute('aria-label', 'Switch to dark mode');
+    } else {
+      html.removeAttribute('data-theme');
+      toggle.setAttribute('aria-pressed', 'false');
+      toggle.setAttribute('aria-label', 'Switch to light mode');
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    const isLight = html.getAttribute('data-theme') === 'light';
+    setTheme(isLight ? 'dark' : 'light');
+  });
+})();
+
+/* =========================================================
    Loading Screen
 ========================================================= */
 window.addEventListener('load', () => {
   const loader = document.getElementById('loader');
   setTimeout(() => {
     loader.classList.add('hidden');
+    runScrambleReveal();
+    runHeroEntrance();
   }, 600);
 });
+
+/* =========================================================
+   GSAP Hero Entrance — staggered reveal of hero text block
+========================================================= */
+function runHeroEntrance() {
+  const targets = document.querySelectorAll('.hero-anim');
+  if (!targets.length) return;
+
+  if (prefersReducedMotion || !window.gsap) {
+    // Fallback: just make everything visible immediately
+    targets.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    return;
+  }
+
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .to(targets, {
+      opacity: 1,
+      y: 0,
+      duration: 0.85,
+      stagger: 0.12
+    }, 0.1);
+}
+
+/* =========================================================
+   Text Scramble Reveal — hero name
+========================================================= */
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!<>-_\\/[]{}—=+*^?#________';
+
+class TextScramble {
+  constructor(el) {
+    this.el = el;
+    this.frame = 0;
+    this.frameRequest = null;
+  }
+  setText(newText) {
+    const oldText = this.el.dataset.currentText || '';
+    const length = Math.max(oldText.length, newText.length);
+    const queue = [];
+    for (let i = 0; i < length; i++) {
+      const from = oldText[i] || '';
+      const to = newText[i] || '';
+      const start = Math.floor(Math.random() * 20);
+      const end = start + Math.floor(Math.random() * 20) + 20;
+      queue.push({ from, to, start, end });
+    }
+    cancelAnimationFrame(this.frameRequest);
+    this.frame = 0;
+    this.queue = queue;
+    this.el.dataset.currentText = newText;
+    return new Promise(resolve => { this.resolve = resolve; this.update(); });
+  }
+  update() {
+    let output = '';
+    let complete = 0;
+    for (let i = 0; i < this.queue.length; i++) {
+      let { from, to, start, end, char } = this.queue[i];
+      if (this.frame >= end) {
+        complete++;
+        output += to;
+      } else if (this.frame >= start) {
+        if (!char || Math.random() < 0.28) {
+          char = to === ' ' ? ' ' : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+          this.queue[i].char = char;
+        }
+        output += `<span class="scramble-char">${char}</span>`;
+      } else {
+        output += from;
+      }
+    }
+    this.el.innerHTML = output;
+    if (complete === this.queue.length) {
+      this.resolve();
+    } else {
+      this.frameRequest = requestAnimationFrame(() => { this.frame++; this.update(); });
+    }
+  }
+}
+
+function runScrambleReveal() {
+  const el = document.getElementById('scrambleName');
+  if (!el) return;
+  if (prefersReducedMotion) return; // keep static text, already correct
+  const target = el.dataset.text || el.textContent;
+  const fx = new TextScramble(el);
+  el.dataset.currentText = '';
+  fx.setText(target);
+}
 
 /* =========================================================
    AOS Init
@@ -77,15 +195,14 @@ function updateScrollProgress() {
 ========================================================= */
 const navbar = document.getElementById('navbar');
 const navLinks = document.querySelectorAll('.nav-link');
+const dotNavLinks = document.querySelectorAll('.dot-nav-link');
 const sections = document.querySelectorAll('section[id], header[id]');
 const backToTop = document.getElementById('backToTop');
 
 function onScroll() {
   updateScrollProgress();
 
-  navbar.style.borderBottomColor = window.scrollY > 40
-    ? 'rgba(255,255,255,0.1)'
-    : 'rgba(255,255,255,0.06)';
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
 
   // back to top visibility
   if (window.scrollY > 500) {
@@ -101,6 +218,9 @@ function onScroll() {
     if (scrollPos >= sec.offsetTop) current = sec.id;
   });
   navLinks.forEach(link => {
+    link.classList.toggle('active', link.dataset.section === current);
+  });
+  dotNavLinks.forEach(link => {
     link.classList.toggle('active', link.dataset.section === current);
   });
 }
@@ -133,6 +253,33 @@ navLinksList.querySelectorAll('a').forEach(link => {
 backToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 });
+
+/* =========================================================
+   Section Title Mask Reveal
+========================================================= */
+const revealTargets = document.querySelectorAll('.section-title, .section-divider');
+if (!prefersReducedMotion && window.IntersectionObserver) {
+  // Opt these elements into the hidden starting state only now that JS is
+  // confirmed running — if anything below fails, they're already visible
+  // by default from CSS, so nothing ever gets stuck invisible.
+  revealTargets.forEach(el => el.classList.add('reveal-init'));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  revealTargets.forEach(el => revealObserver.observe(el));
+
+  // Safety net: force-reveal anything still hidden after 4s
+  // (covers edge cases like elements that never intersect).
+  setTimeout(() => {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  }, 4000);
+}
 
 /* =========================================================
    Animated Counters (About stats)
@@ -173,11 +320,48 @@ document.querySelectorAll('.skills-grid').forEach(grid => {
    Cursor Glow (desktop only)
 ========================================================= */
 const cursorGlow = document.getElementById('cursorGlow');
-if (cursorGlow && window.matchMedia('(hover: hover)').matches && !prefersReducedMotion) {
+const isDesktopHover = window.matchMedia('(hover: hover)').matches && window.innerWidth > 900;
+
+if (cursorGlow && isDesktopHover && !prefersReducedMotion) {
   window.addEventListener('mousemove', (e) => {
     cursorGlow.style.left = e.clientX + 'px';
     cursorGlow.style.top = e.clientY + 'px';
   }, { passive: true });
+} else {
+  document.body.classList.add('no-cursor');
+}
+
+/* =========================================================
+   Custom Cursor — dot (instant) + ring (lagging follower)
+========================================================= */
+if (isDesktopHover && !prefersReducedMotion) {
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = -100, mouseY = -100;
+  let ringX = -100, ringY = -100;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    dot.style.left = mouseX + 'px';
+    dot.style.top = mouseY + 'px';
+  }, { passive: true });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.18;
+    ringY += (mouseY - ringY) * 0.18;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, [data-tilt], input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('active'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('active'));
+  });
+
+  document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '1'; });
 }
 
 /* =========================================================
@@ -221,7 +405,7 @@ if (heroEl && !prefersReducedMotion) {
       r: Math.random() * 1.6 + 0.6,
       vx: (Math.random() - 0.5) * 0.25,
       vy: (Math.random() - 0.5) * 0.25,
-      c: Math.random() > 0.5 ? '0,229,255' : '139,92,246',
+      c: Math.random() > 0.5 ? '56,189,248' : '59,110,246',
       a: Math.random() * 0.5 + 0.15
     });
   }
@@ -239,6 +423,81 @@ if (heroEl && !prefersReducedMotion) {
       ctx.fill();
     });
     if (!prefersReducedMotion) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* =========================================================
+   Site-Wide Starfield (fixed, behind everything)
+========================================================= */
+(function initStarfield() {
+  const canvas = document.getElementById('starfield-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let w, h;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function buildStars() {
+    const area = w * h;
+    const count = Math.min(220, Math.floor(area / 9000));
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      const isAccent = Math.random() < 0.12;
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.3 + 0.4,
+        baseAlpha: Math.random() * 0.5 + 0.25,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.015 + 0.006,
+        c: isAccent ? (Math.random() > 0.5 ? '56,189,248' : '59,110,246') : '255,255,255'
+      });
+    }
+  }
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildStars();
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 200);
+  });
+  resize();
+
+  if (prefersReducedMotion) {
+    // Single static render — no animation loop.
+    ctx.clearRect(0, 0, w, h);
+    stars.forEach(s => {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${s.c},${s.baseAlpha})`;
+      ctx.fill();
+    });
+    return;
+  }
+
+  let t = 0;
+  function draw() {
+    t += 1;
+    ctx.clearRect(0, 0, w, h);
+    stars.forEach(s => {
+      const twinkle = Math.sin(t * s.speed + s.phase) * 0.35 + 0.65;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${s.c},${(s.baseAlpha * twinkle).toFixed(3)})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
   }
   draw();
 })();
@@ -357,6 +616,58 @@ form.addEventListener('submit', async (e) => {
     setTimeout(() => formSuccess.classList.remove('show'), 6000);
   }
 });
+
+/* =========================================================
+   GitHub Live Stats
+========================================================= */
+(function loadGitHubStats() {
+  const usernameEl = document.getElementById('ghName');
+  if (!usernameEl) return;
+  const username = 'Sineth57';
+  const noteEl = document.getElementById('ghNote');
+
+  fetch(`https://api.github.com/users/${username}`)
+    .then(res => {
+      if (!res.ok) throw new Error('GitHub API error: ' + res.status);
+      return res.json();
+    })
+    .then(data => {
+      document.getElementById('ghRepos').textContent = data.public_repos ?? '—';
+      document.getElementById('ghFollowers').textContent = data.followers ?? '—';
+      document.getElementById('ghFollowing').textContent = data.following ?? '—';
+      document.getElementById('ghGists').textContent = data.public_gists ?? '—';
+      if (data.avatar_url) document.getElementById('ghAvatar').src = data.avatar_url;
+      noteEl.textContent = 'Live data from the GitHub API — updated on every page load.';
+    })
+    .catch(() => {
+      ['ghRepos', 'ghFollowers', 'ghFollowing', 'ghGists'].forEach(id => {
+        document.getElementById(id).textContent = '—';
+      });
+      noteEl.textContent = "Couldn't reach the GitHub API right now — check the profile directly.";
+    });
+})();
+
+/* =========================================================
+   Project Filtering
+========================================================= */
+(function initProjectFilters() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+  if (!filterBtns.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      projectCards.forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('hidden-project', !match);
+      });
+    });
+  });
+})();
 
 /* =========================================================
    Footer year
