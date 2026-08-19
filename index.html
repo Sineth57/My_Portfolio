@@ -2,11 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sineth Shashintha | QA Engineer &amp; Test Automation Enthusiast</title>
 <meta name="description" content="Portfolio of Sineth Shashintha — Software Engineering Undergraduate, QA Engineer, and Test Automation Enthusiast specializing in Manual Testing, API Testing, and Selenium/Playwright Automation.">
-<meta name="theme-color" content="#0A0C10">
 <meta name="keywords" content="Sineth Shashintha, QA Engineer, Software Tester, Test Automation, Selenium, Playwright, API Testing, Software Engineering Undergraduate, Sri Lanka">
 <meta name="author" content="Sineth Shashintha">
 
@@ -48,8 +46,6 @@
 
 <!-- Cursor glow (desktop only, respects reduced motion) -->
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
 <!-- Navigation -->
 <nav id="navbar">
@@ -62,22 +58,13 @@
       <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
       <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
       <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-      <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
-      <li><a href="#writing" class="nav-link" data-section="writing">Writing</a></li>
       <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
       <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
     </ul>
 
-    <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false">
-        <i class="fa-solid fa-moon icon-moon"></i>
-        <i class="fa-solid fa-sun icon-sun"></i>
-      </button>
-
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
@@ -88,16 +75,16 @@
   <div class="gradient-blob blob-2" aria-hidden="true"></div>
 
   <div class="hero-container">
-    <div class="hero-text">
-      <p class="hero-greeting hero-anim">Hi, I'm</p>
-      <h1 class="hero-name hero-anim" id="scrambleName" data-text="Sineth Shashintha">Sineth Shashintha</h1>
-      <h2 class="hero-role hero-anim">
+    <div class="hero-text" data-aos="fade-right" data-aos-duration="900">
+      <p class="hero-greeting">Hi, I'm</p>
+      <h1 class="hero-name">Sineth Shashintha</h1>
+      <h2 class="hero-role">
         Software Engineering Undergraduate<br>
         QA Engineer &amp; Test Automation Enthusiast
       </h2>
-      <p class="hero-typed hero-anim">I specialize in <span id="typed-text" class="typed-accent"></span></p>
+      <p class="hero-typed">I specialize in <span id="typed-text" class="typed-accent"></span></p>
 
-      <div class="hero-buttons hero-anim">
+      <div class="hero-buttons">
         <a href="assets/resume/CV - Sineth Shashintha.pdf" class="btn btn-primary magnetic" download>
           <i class="fa-solid fa-download"></i> Download CV
         </a>
@@ -106,7 +93,7 @@
         </a>
       </div>
 
-      <div class="hero-socials hero-anim">
+      <div class="hero-socials">
         <a href="https://github.com/Sineth57" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="https://www.linkedin.com/in/sineth-shashintha-2b9896215/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="mailto:sinethshashintha2000@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
@@ -126,25 +113,6 @@
     <i class="fa-solid fa-chevron-down"></i>
   </a>
 </header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Manual Testing</span><span class="dot-sep">✦</span>
-    <span>Automation Testing</span><span class="dot-sep">✦</span>
-    <span>API Testing</span><span class="dot-sep">✦</span>
-    <span>Selenium</span><span class="dot-sep">✦</span>
-    <span>Playwright</span><span class="dot-sep">✦</span>
-    <span>Regression Testing</span><span class="dot-sep">✦</span>
-    <span>Java</span><span class="dot-sep">✦</span>
-    <span>Manual Testing</span><span class="dot-sep">✦</span>
-    <span>Automation Testing</span><span class="dot-sep">✦</span>
-    <span>API Testing</span><span class="dot-sep">✦</span>
-    <span>Selenium</span><span class="dot-sep">✦</span>
-    <span>Playwright</span><span class="dot-sep">✦</span>
-    <span>Regression Testing</span><span class="dot-sep">✦</span>
-    <span>Java</span><span class="dot-sep">✦</span>
-  </div>
-</div>
 
 <!-- About Section -->
 <section class="section" id="about">
@@ -291,140 +259,6 @@
   </div>
 </section>
 
-<!-- Certifications Section -->
-<section class="section" id="certifications">
-  <div class="container">
-    <p class="section-label" data-aos="fade-up">Verified Learning</p>
-    <h2 class="section-title" data-aos="fade-up">Certifications</h2>
-    <div class="section-divider" data-aos="fade-up" aria-hidden="true"></div>
-
-    <div class="cert-grid">
-      <div class="cert-card" data-tilt data-aos="fade-up">
-        <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
-        <h3>Fundamentals &amp; Software Development</h3>
-        <span class="cert-issuer">SLASSCOM</span>
-      </div>
-
-      <div class="cert-card" data-tilt data-aos="fade-up" data-aos-delay="60">
-        <div class="cert-icon"><i class="fa-solid fa-paper-plane"></i></div>
-        <h3>Postman API Fundamentals — Student Expert</h3>
-        <span class="cert-issuer">Postman Academy</span>
-      </div>
-
-      <div class="cert-card" data-tilt data-aos="fade-up" data-aos-delay="120">
-        <div class="cert-icon"><i class="fa-brands fa-java"></i></div>
-        <h3>Gold Badge — Java, &amp; SQL (Basic)</h3>
-        <span class="cert-issuer">HackerRank</span>
-      </div>
-
-      <div class="cert-card" data-tilt data-aos="fade-up" data-aos-delay="180">
-        <div class="cert-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-        <h3>Python for Beginners &amp; Web Design</h3>
-        <span class="cert-issuer">University of Moratuwa</span>
-      </div>
-
-      <div class="cert-card" data-tilt data-aos="fade-up" data-aos-delay="240">
-        <div class="cert-icon"><i class="fa-solid fa-code"></i></div>
-        <h3>Java, HTML, C, Python &amp; MySQL</h3>
-        <span class="cert-issuer">Sololearn</span>
-      </div>
-
-      <div class="cert-card" data-tilt data-aos="fade-up" data-aos-delay="300">
-        <div class="cert-icon"><i class="fa-solid fa-shield-halved"></i></div>
-        <h3>Java Programming &amp; Intro to Cyber Security</h3>
-        <span class="cert-issuer">Great Learning</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Technical Writing Section -->
-<section class="section" id="writing">
-  <div class="container">
-    <p class="section-label" data-aos="fade-up">Sharing What I Learn</p>
-    <h2 class="section-title" data-aos="fade-up">Technical Writing</h2>
-    <div class="section-divider" data-aos="fade-up" aria-hidden="true"></div>
-
-    <div class="writing-grid">
-      <a class="write-card" data-tilt data-aos="fade-up" href="https://www.linkedin.com/feed/update/urn:li:activity:7438459706639110144/" target="_blank" rel="noopener">
-        <div class="write-image">
-          <img src="assets/images/articles/exploring-playwright.jpg" alt="Exploring Playwright — A Modern Tool for Web Automation" loading="lazy">
-          <span class="write-platform linkedin"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</span>
-        </div>
-        <div class="write-body">
-          <h3>Exploring Playwright — A Modern Tool for Web Automation</h3>
-          <p>Notes from exploring Playwright's cross-browser support, auto-waiting, and built-in debugging tools while comparing modern automation frameworks.</p>
-          <span class="write-meta"><i class="fa-solid fa-bolt"></i> Automation notes</span>
-        </div>
-      </a>
-
-      <a class="write-card" data-tilt data-aos="fade-up" data-aos-delay="80" href="https://www.linkedin.com/feed/update/urn:li:activity:7430841736983171072/" target="_blank" rel="noopener">
-        <div class="write-image">
-          <img src="assets/images/articles/happy-path-vs-edge-cases.jpg" alt="Happy Path vs Edge Cases — What I Realized as a QA Intern" loading="lazy">
-          <span class="write-platform linkedin"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</span>
-        </div>
-        <div class="write-body">
-          <h3>Happy Path vs Edge Cases — What I Realized as a QA Intern</h3>
-          <p>Why testing only the happy path is never enough, and how small, overlooked scenarios are often what break a system in production.</p>
-          <span class="write-meta"><i class="fa-solid fa-bolt"></i> QA internship notes</span>
-        </div>
-      </a>
-
-      <a class="write-card" data-tilt data-aos="fade-up" data-aos-delay="160" href="https://medium.com/@sinethshashintha2000/software-quality-assurance-and-testing-ad80cf14f1a9" target="_blank" rel="noopener">
-        <div class="write-image">
-          <img src="https://miro.medium.com/v2/resize:fit:1024/1*yUsgHxcuiYoGB1v4CUqR6g.jpeg" alt="Cover image for Software Quality Assurance and Testing article" loading="lazy">
-          <span class="write-platform medium"><i class="fa-brands fa-medium"></i> Medium</span>
-        </div>
-        <div class="write-body">
-          <h3>Software Quality Assurance and Testing..</h3>
-          <p>A grounding in QA fundamentals — how it differs from QC and testing, and where it fits across the full software development life cycle.</p>
-          <span class="write-meta"><i class="fa-regular fa-clock"></i> 11 min read <span class="write-dot">•</span> Oct 2024</span>
-        </div>
-      </a>
-
-      <a class="write-card" data-tilt data-aos="fade-up" data-aos-delay="240" href="https://medium.com/@sinethshashintha2000/how-to-write-test-cases-in-software-testing-e2ba8661c1ea" target="_blank" rel="noopener">
-        <div class="write-image">
-          <img src="https://miro.medium.com/v2/resize:fit:1200/1*dzHEDaNs6KTkvk1dqMHv4A.jpeg" alt="Cover image for How to Write Test Cases in Software Testing article" loading="lazy">
-          <span class="write-platform medium"><i class="fa-brands fa-medium"></i> Medium</span>
-        </div>
-        <div class="write-body">
-          <h3>How to Write Test Cases in Software Testing</h3>
-          <p>A step-by-step walkthrough of writing clear, reusable test cases — from preconditions to expected results, for both manual and automated testing.</p>
-          <span class="write-meta"><i class="fa-regular fa-clock"></i> 6 min read <span class="write-dot">•</span> Oct 2024</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- GitHub Stats Section -->
-<section class="section" id="github-stats">
-  <div class="container">
-    <p class="section-label" data-aos="fade-up">Live From GitHub</p>
-    <h2 class="section-title" data-aos="fade-up">Open Source Activity</h2>
-    <div class="section-divider" data-aos="fade-up" aria-hidden="true"></div>
-
-    <div class="gh-card" data-aos="fade-up">
-      <div class="gh-profile">
-        <img id="ghAvatar" src="assets/images/profile.jpg" alt="Sineth Shashintha's GitHub avatar" width="64" height="64">
-        <div>
-          <span class="gh-name" id="ghName">@Sineth57</span>
-          <a href="https://github.com/Sineth57" target="_blank" rel="noopener" class="gh-link">
-            View GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-      </div>
-      <div class="gh-stats" id="ghStats">
-        <div class="gh-stat"><span class="gh-num" id="ghRepos">—</span><span class="gh-label">Public Repos</span></div>
-        <div class="gh-stat"><span class="gh-num" id="ghFollowers">—</span><span class="gh-label">Followers</span></div>
-        <div class="gh-stat"><span class="gh-num" id="ghFollowing">—</span><span class="gh-label">Following</span></div>
-        <div class="gh-stat"><span class="gh-num" id="ghGists">—</span><span class="gh-label">Public Gists</span></div>
-      </div>
-      <p class="gh-note" id="ghNote">Fetching live stats from GitHub…</p>
-    </div>
-  </div>
-</section>
-
 <!-- Projects Section -->
 <section class="section" id="projects">
   <div class="container">
@@ -432,16 +266,8 @@
     <h2 class="section-title" data-aos="fade-up">Projects</h2>
     <div class="section-divider" data-aos="fade-up" aria-hidden="true"></div>
 
-    <div class="project-filters" data-aos="fade-up">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="testing">Testing &amp; QA</button>
-      <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-      <button class="filter-btn" data-filter="academic">Academic</button>
-    </div>
-
     <div class="projects-grid">
-      <div class="project-card" data-tilt data-aos="fade-up" data-category="testing">
-
+      <div class="project-card" data-tilt data-aos="fade-up">
         <div class="project-image">
           <i class="fa-solid fa-microchip project-icon"></i>
         </div>
@@ -458,7 +284,7 @@
         </div>
       </div>
 
-      <div class="project-card" data-tilt data-aos="fade-up" data-aos-delay="100" data-category="testing">
+      <div class="project-card" data-tilt data-aos="fade-up" data-aos-delay="100">
         <div class="project-image">
           <i class="fa-solid fa-vial project-icon"></i>
         </div>
@@ -475,7 +301,7 @@
         </div>
       </div>
 
-      <div class="project-card" data-tilt data-aos="fade-up" data-aos-delay="200" data-category="fullstack">
+      <div class="project-card" data-tilt data-aos="fade-up" data-aos-delay="200">
         <div class="project-image">
           <i class="fa-solid fa-seedling project-icon"></i>
         </div>
@@ -492,7 +318,7 @@
         </div>
       </div>
 
-      <div class="project-card" data-tilt data-aos="fade-up" data-aos-delay="300" data-category="fullstack">
+      <div class="project-card" data-tilt data-aos="fade-up" data-aos-delay="300">
         <div class="project-image">
           <i class="fa-solid fa-utensils project-icon"></i>
         </div>
@@ -509,7 +335,7 @@
         </div>
       </div>
 
-      <div class="project-card" data-tilt data-aos="fade-up" data-aos-delay="400" data-category="academic">
+      <div class="project-card" data-tilt data-aos="fade-up" data-aos-delay="400">
         <div class="project-image">
           <i class="fa-solid fa-memory project-icon"></i>
         </div>
@@ -594,19 +420,6 @@
     </div>
   </div>
 </footer>
-
-<nav class="dot-nav" aria-label="Section navigation">
-  <a href="#hero" class="dot-nav-link active" data-section="hero"><span></span><em>Home</em></a>
-  <a href="#about" class="dot-nav-link" data-section="about"><span></span><em>About</em></a>
-  <a href="#experience" class="dot-nav-link" data-section="experience"><span></span><em>Experience</em></a>
-  <a href="#education" class="dot-nav-link" data-section="education"><span></span><em>Education</em></a>
-  <a href="#skills" class="dot-nav-link" data-section="skills"><span></span><em>Skills</em></a>
-  <a href="#certifications" class="dot-nav-link" data-section="certifications"><span></span><em>Certifications</em></a>
-  <a href="#writing" class="dot-nav-link" data-section="writing"><span></span><em>Writing</em></a>
-  <a href="#github-stats" class="dot-nav-link" data-section="github-stats"><span></span><em>GitHub</em></a>
-  <a href="#projects" class="dot-nav-link" data-section="projects"><span></span><em>Projects</em></a>
-  <a href="#contact" class="dot-nav-link" data-section="contact"><span></span><em>Contact</em></a>
-</nav>
 
 <button id="backToTop" aria-label="Back to top">
   <i class="fa-solid fa-arrow-up"></i>
