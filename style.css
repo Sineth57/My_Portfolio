@@ -547,6 +547,23 @@ html.js .hero-anim{opacity:0;transform:translateY(24px);}
   background:linear-gradient(to bottom, var(--cyan), var(--purple));
 }
 .timeline-item{position:relative;margin-bottom:14px;}
+#experience .timeline-item:not(:last-child){margin-bottom:30px;}
+
+/* Current role emphasis */
+.timeline-card.is-current{
+  border-color:rgba(56,189,248,0.32);
+  box-shadow:0 18px 40px -26px rgba(56,189,248,0.45);
+}
+.timeline-dot.pulse::after{
+  content:'';position:absolute;inset:-2px;border-radius:50%;
+  border:2px solid var(--cyan);
+  animation:dotPulse 2.2s ease-out infinite;
+  pointer-events:none;
+}
+@keyframes dotPulse{
+  0%{transform:scale(1);opacity:0.7;}
+  100%{transform:scale(1.9);opacity:0;}
+}
 .timeline-dot{
   position:absolute;left:-40px;top:0;
   width:32px;height:32px;border-radius:50%;
@@ -677,6 +694,22 @@ html.js .hero-anim{opacity:0;transform:translateY(24px);}
 @media (max-width:600px){
   .cert-grid{grid-template-columns:1fr;}
 }
+
+/* "See more" toggle — extras are only hidden once JS opts the grid in,
+   so the certifications are never stuck hidden if scripts fail to load */
+.cert-grid.is-collapsed .cert-extra{display:none;}
+.cert-extra.cert-reveal{
+  animation:certReveal 0.6s cubic-bezier(0.2,0.8,0.2,1) backwards;
+  animation-delay:calc(var(--ri, 0) * 70ms);
+}
+@keyframes certReveal{
+  from{opacity:0;transform:translateY(24px) scale(0.97);}
+  to{opacity:1;transform:none;}
+}
+.cert-more{display:flex;justify-content:center;margin-top:44px;}
+.cert-more[hidden]{display:none;}
+.cert-toggle i{font-size:0.8rem;transition:transform var(--transition);}
+.cert-toggle[aria-expanded="true"] i{transform:rotate(180deg);}
 
 /* =========================================================
    TECHNICAL WRITING

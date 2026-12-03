@@ -670,6 +670,59 @@ form.addEventListener('submit', async (e) => {
 })();
 
 /* =========================================================
+   Certifications — "See more" / "Show less" toggle
+========================================================= */
+(function initCertToggle() {
+  const grid = document.getElementById('certGrid');
+  const wrap = document.getElementById('certMore');
+  const btn = document.getElementById('certToggle');
+  if (!grid || !wrap || !btn) return;
+
+  const extras = grid.querySelectorAll('.cert-extra');
+  if (!extras.length) return;
+
+  const label = btn.querySelector('.cert-toggle-label');
+  const setLabel = (expanded) => {
+    label.textContent = expanded ? 'Show less' : `See ${extras.length} more certifications`;
+  };
+
+  // Stagger index for the reveal animation
+  extras.forEach((card, i) => card.style.setProperty('--ri', i));
+
+  // Collapse only now that JS is confirmed running, then reveal the button
+  grid.classList.add('is-collapsed');
+  wrap.hidden = false;
+  setLabel(false);
+
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+
+    if (!expanded) {
+      grid.classList.remove('is-collapsed');
+      extras.forEach(card => {
+        card.classList.add('cert-reveal');
+        // Cards were hidden when tilt initialised, so refresh their glare size now that they're visible
+        if (card.vanillaTilt && typeof card.vanillaTilt.updateGlareSize === 'function') {
+          card.vanillaTilt.updateGlareSize();
+        }
+      });
+    } else {
+      grid.classList.add('is-collapsed');
+      document.getElementById('certifications').scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+
+    btn.setAttribute('aria-expanded', String(!expanded));
+    setLabel(!expanded);
+
+    // Page height changed — let scroll animations below recalculate their trigger positions
+    if (window.AOS) AOS.refresh();
+  });
+})();
+
+/* =========================================================
    Footer year
 ========================================================= */
 document.getElementById('currentYear').textContent = new Date().getFullYear();
