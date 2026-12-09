@@ -547,22 +547,27 @@ html.js .hero-anim{opacity:0;transform:translateY(24px);}
   background:linear-gradient(to bottom, var(--cyan), var(--purple));
 }
 .timeline-item{position:relative;margin-bottom:14px;}
-#experience .timeline-item:not(:last-child){margin-bottom:30px;}
-
-/* Current role emphasis */
-.timeline-card.is-current{
-  border-color:rgba(56,189,248,0.32);
-  box-shadow:0 18px 40px -26px rgba(56,189,248,0.45);
-}
-.timeline-dot.pulse::after{
-  content:'';position:absolute;inset:-2px;border-radius:50%;
-  border:2px solid var(--cyan);
-  animation:dotPulse 2.2s ease-out infinite;
-  pointer-events:none;
-}
-@keyframes dotPulse{
-  0%{transform:scale(1);opacity:0.7;}
-  100%{transform:scale(1.9);opacity:0;}
+/* Experience — git-log style timeline */
+.exp-log{position:relative;max-width:980px;margin:0 auto;padding-left:34px;display:flex;flex-direction:column;gap:20px;list-style:none;}
+.exp-log::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--purple),transparent);}
+.exp-item{position:relative;}
+.exp-node{position:absolute;left:-34px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--purple);}
+.exp-item.cur .exp-node{border-color:var(--cyan);box-shadow:0 0 0 0 var(--cyan);animation:expPing 2s infinite;}
+@keyframes expPing{70%{box-shadow:0 0 0 9px transparent;}}
+.exp-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:26px;transition:border-color var(--transition),transform var(--transition);}
+.exp-card:hover{border-color:rgba(56,189,248,0.4);transform:translateX(4px);}
+.exp-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:500 0.74rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text-gray);}
+.exp-tag{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--card-border);color:var(--text-gray);}
+.exp-tag.ok{color:var(--cyan);border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.1);}
+.exp-card h3{font-size:1.3rem;font-weight:700;line-height:1.25;}
+.exp-card h4{font-size:0.95rem;font-weight:500;color:var(--text-gray);margin:2px 0 16px;}
+.exp-ck{display:grid;grid-template-columns:1fr 1fr;gap:9px 24px;list-style:none;}
+.exp-ck li{position:relative;padding-left:22px;font-size:0.9rem;color:var(--text-gray);}
+.exp-ck li::before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:700;}
+#experience .exp-tech{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--card-border);}
+@media (max-width:640px){
+  .exp-log{padding-left:28px;}.exp-node{left:-28px;}
+  .exp-ck{grid-template-columns:1fr;}
 }
 .timeline-dot{
   position:absolute;left:-40px;top:0;
